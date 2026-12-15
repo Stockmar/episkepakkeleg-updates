@@ -264,7 +264,7 @@
     appearance: none;
 }
 
-.hero-dice__roll-button {
+.hero-dice .hero-dice__roll-button {
     width: min(394px, 82%);
     aspect-ratio: 494 / 132;
 
@@ -301,18 +301,18 @@
         transform 220ms ease-in-out;
 }
 
-.hero-dice__roll-button:hover,
-.hero-dice__roll-button:focus-visible {
+.hero-dice .hero-dice__roll-button:hover,
+.hero-dice .hero-dice__roll-button:focus-visible {
     filter: brightness(1.45);
     transform: translateY(-1px);
 }
 
-.hero-dice__roll-button:active {
+.hero-dice .hero-dice__roll-button:active {
     filter: brightness(1.28);
     transform: translateY(0);
 }
 
-.hero-dice__roll-button:disabled {
+.hero-dice .hero-dice__roll-button:disabled {
     cursor: wait;
     opacity: 0.65;
     filter: saturate(0.92);
