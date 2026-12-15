@@ -264,7 +264,7 @@
     appearance: none;
 }
 
-.hero-dice .hero-dice__roll-button {
+.hero-dice__roll-button {
     width: min(394px, 82%);
     aspect-ratio: 494 / 132;
 
@@ -283,11 +283,8 @@
 
     color: #281606;
 
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-
-    background-image: url("../../templates/site/denepiskerollepakkeleg/images/gold_btn.png");
+    background-image:
+        url("../../templates/site/denepiskerollepakkeleg/images/gold_btn.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
     background-position: center;
@@ -304,26 +301,18 @@
         transform 220ms ease-in-out;
 }
 
-.hero-dice .hero-dice__roll-button.gold-btn--medium {
-    background-image: url("../../templates/site/denepiskerollepakkeleg/images/gold_btn.png");
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    background-position: center;
-    background-color: transparent;
-}
-
-.hero-dice .hero-dice__roll-button:hover,
-.hero-dice .hero-dice__roll-button:focus-visible {
+.hero-dice__roll-button:hover,
+.hero-dice__roll-button:focus-visible {
     filter: brightness(1.45);
     transform: translateY(-1px);
 }
 
-.hero-dice .hero-dice__roll-button:active {
+.hero-dice__roll-button:active {
     filter: brightness(1.28);
     transform: translateY(0);
 }
 
-.hero-dice .hero-dice__roll-button:disabled {
+.hero-dice__roll-button:disabled {
     cursor: wait;
     opacity: 0.65;
     filter: saturate(0.92);
