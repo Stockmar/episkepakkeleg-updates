@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="module" client="site" method="upgrade">
     <name>Hero Dice</name>
-    <version>1.0.51</version>
-    <description>Hero Dice v1.0.51 – Slå en d10, tilføj en modifikator og se resultatet i heltetabellen.</description>
+    <version>1.0.52</version>
+    <description>Hero Dice v1.0.52 – Slå en d10, tilføj en modifikator og se resultatet i heltetabellen.</description>
 
     <namespace path="src">Stockmar\Module\Herodice</namespace>
 

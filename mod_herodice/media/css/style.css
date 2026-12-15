@@ -283,8 +283,6 @@
 
     color: #281606;
 
-    background-image:
-        url("../../templates/site/denepiskerollepakkeleg/images/gold_btn.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
     background-position: center;
@@ -303,7 +301,6 @@
 
 .hero-dice__roll-button,
 .hero-dice__roll-button.gold-btn--medium {
-    background-image: url("../../templates/site/denepiskerollepakkeleg/images/gold_btn.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
     background-position: center;
