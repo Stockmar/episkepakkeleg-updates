@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>Hero Dice</name>
+    <version>1.0.45</version>
+    <description>Slå en d10, tilføj en modifikator og se resultatet i heltetabellen.</description>
+
+    <namespace path="src">Stockmar\Module\Herodice</namespace>
+
+    <files>
+        <folder module="mod_herodice">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <media destination="mod_herodice" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+        <folder>js</folder>
+        <folder>images</folder>
+    </media>
+
+    <updateservers>
+        <server type="extension" priority="1" name="Hero Dice Updates">https://raw.githubusercontent.com/Stockmar/episkepakkeleg-updates/main/updates/mod_herodice.xml</server>
+    </updateservers>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic" label="Indstillinger">
+                <field name="heading" type="text" label="Overskrift" default="Prøv et helteslag" filter="string" />
+                <field name="intro" type="textarea" label="Introduktion" default="Slå en d10 og se, hvad der sker i heltetabellen." rows="6" filter="raw" />
+                <field name="button_text" type="text" label="Tekst på knap" default="Slå d10" filter="string" />
+
+                <field
+                    name="dice_image"
+                    type="media"
+                    label="Billede: d10"
+                    directory="images"
+                    preview="true"
+                    description="Valgfrit billede af d10-terningen til venstre side."
+                />
+
+                <field name="show_modifier" type="radio" label="Vis modifikator" default="1" layout="joomla.form.field.radio.switcher">
+                    <option value="1">JSHOW</option>
+                    <option value="0">JHIDE</option>
+                </field>
+
+                <field name="modifier_min" type="number" label="Mindste modifikator" default="-5" showon="show_modifier:1" />
+                <field name="modifier_max" type="number" label="Største modifikator" default="5" showon="show_modifier:1" />
+
+                <field name="show_table" type="radio" label="Vis hele heltetabellen" default="1" layout="joomla.form.field.radio.switcher">
+                    <option value="1">JSHOW</option>
+                    <option value="0">JHIDE</option>
+                </field>
+
+                <field name="result_image_critical_fumble" type="media" label="Billede: Kritisk Fumble" directory="images" preview="true" />
+                <field name="result_image_fumble" type="media" label="Billede: Fumble" directory="images" preview="true" />
+                <field name="result_image_boring" type="media" label="Billede: Du er kedelig" directory="images" preview="true" />
+                <field name="result_image_tavern" type="media" label="Billede: Samling på kroen" directory="images" preview="true" />
+                <field name="result_image_market" type="media" label="Billede: Besøg markedspladsen" directory="images" preview="true" />
+                <field name="result_image_good" type="media" label="Billede: Flot slag" directory="images" preview="true" />
+                <field name="result_image_critical" type="media" label="Billede: Kritisk slag" directory="images" preview="true" />
+                <field name="result_image_epic" type="media" label="Billede: Episk kritisk slag" directory="images" preview="true" />
+            </fieldset>
+
+            <fieldset name="results" label="Resultater">
+                <field type="note" label="&lt; 1 · Kritisk Fumble" class="alert alert-info" />
+                <field name="result_title_critical_fumble" type="text" label="Titel" default="Kritisk Fumble" filter="string" />
+                <field name="result_text_critical_fumble" type="editor" label="Beskrivelse" default="Du mister &lt;strong&gt;1d4+1 loot&lt;/strong&gt;. Den første loot gives til spilleren til højre, den næste til spilleren to pladser til højre osv. Du mister desuden &lt;strong&gt;alle dine heltekort&lt;/strong&gt; og må ikke trække nye i denne runde." filter="raw" buttons="false" height="180" />
+
+                <field type="note" label="1–2 · Fumble" class="alert alert-info" />
+                <field name="result_title_fumble" type="text" label="Titel" default="Fumble" filter="string" />
+                <field name="result_text_fumble" type="editor" label="Beskrivelse" default="Du mister &lt;strong&gt;1 loot&lt;/strong&gt; til spilleren til højre." filter="raw" buttons="false" height="180" />
+
+                <field type="note" label="3–4 · Du er kedelig" class="alert alert-info" />
+                <field name="result_title_boring" type="text" label="Titel" default="Du er kedelig" filter="string" />
+                <field name="result_text_boring" type="editor" label="Beskrivelse" default="Der sker ingenting." filter="raw" buttons="false" height="180" />
+
+                <field type="note" label="5–6 · Samling på kroen" class="alert alert-info" />
+                <field name="result_title_tavern" type="text" label="Titel" default="Samling på kroen" filter="string" />
+                <field name="result_text_tavern" type="editor" label="Beskrivelse" default="&lt;strong&gt;Fælles skål!&lt;/strong&gt;" filter="raw" buttons="false" height="180" />
+
+                <field type="note" label="7 · Besøg markedspladsen" class="alert alert-info" />
+                <field name="result_title_market" type="text" label="Titel" default="Besøg markedspladsen" filter="string" />
+                <field name="result_text_market" type="editor" label="Beskrivelse" default="Byt &lt;strong&gt;1 loot&lt;/strong&gt; med en valgfri spiller. Har du ingen loot, kan du ikke foretage byttet. Træk derefter &lt;strong&gt;1 BONUS-heltekort&lt;/strong&gt;." filter="raw" buttons="false" height="180" />
+
+                <field type="note" label="8–9 · Flot slag" class="alert alert-info" />
+                <field name="result_title_good" type="text" label="Titel" default="Flot slag" filter="string" />
+                <field name="result_text_good" type="editor" label="Beskrivelse" default="Du tager &lt;strong&gt;1 loot&lt;/strong&gt; fra en valgfri spiller." filter="raw" buttons="false" height="180" />
+
+                <field type="note" label="10 · Kritisk slag" class="alert alert-info" />
+                <field name="result_title_critical" type="text" label="Titel" default="Kritisk slag" filter="string" />
+                <field name="result_text_critical" type="editor" label="Beskrivelse" default="Du tager &lt;strong&gt;1 loot&lt;/strong&gt; fra en valgfri spiller, aktiverer din &lt;strong&gt;helts evne&lt;/strong&gt; og trækker &lt;strong&gt;2 BONUS-heltekort&lt;/strong&gt;." filter="raw" buttons="false" height="180" />
+
+                <field type="note" label="11+ · Episk kritisk slag" class="alert alert-info" />
+                <field name="result_title_epic" type="text" label="Titel" default="Episk kritisk slag" filter="string" />
+                <field name="result_text_epic" type="editor" label="Beskrivelse" default="Du tager &lt;strong&gt;2 tilfældige loot&lt;/strong&gt;, aktiverer din &lt;strong&gt;helts evne&lt;/strong&gt;, trækker &lt;strong&gt;2 BONUS-heltekort&lt;/strong&gt; og slår d10 én gang til. Derefter &lt;strong&gt;kasserer du alle dine heltekort&lt;/strong&gt; – både bonus- og negative kort." filter="raw" buttons="false" height="180" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

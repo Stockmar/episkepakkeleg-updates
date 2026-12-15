@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "mod_herodice",
+  "version": "1.0.45",
+  "assets": [
+    {
+      "name": "mod_herodice.style",
+      "type": "style",
+      "uri": "mod_herodice/style.css",
+      "version": "1.0.45"
+    },
+    {
+      "name": "mod_herodice.script",
+      "type": "script",
+      "uri": "mod_herodice/hero-dice.js",
+      "version": "1.0.45",
+      "attributes": {
+        "defer": true
+      }
+    }
+  ]
+}

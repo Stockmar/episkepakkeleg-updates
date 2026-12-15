@@ -1,0 +1,89 @@
+name: Release Hero Dice
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "mod_herodice/**"
+      - ".github/workflows/release-mod-herodice.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: version
+        shell: bash
+        run: |
+          VERSION=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' mod_herodice/mod_herodice.xml | head -n 1)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=mod_herodice-v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "zip=mod_herodice-v$VERSION.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Build Joomla ZIP
+        shell: bash
+        run: |
+          cd mod_herodice
+          zip -r "../${{ steps.version.outputs.zip }}" . -x "*.DS_Store"
+          cd ..
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          ZIP: ${{ steps.version.outputs.zip }}
+          VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" --target "$GITHUB_SHA" --title "Hero Dice v$VERSION" --notes "Joomla release of Hero Dice v$VERSION."
+          fi
+
+      - name: Update Joomla feed
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+          ZIP: ${{ steps.version.outputs.zip }}
+        shell: bash
+        run: |
+          cat > updates/mod_herodice.xml <<EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <updates>
+              <update>
+                  <name>Hero Dice</name>
+                  <description>Helteslag / d10-modul til Den Episke Pakkeleg.</description>
+                  <element>mod_herodice</element>
+                  <type>module</type>
+                  <client>site</client>
+                  <version>$VERSION</version>
+                  <downloads>
+                      <downloadurl type="full" format="zip">https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/$ZIP</downloadurl>
+                  </downloads>
+                  <targetplatform name="joomla" version="6\.[0-9]+" />
+                  <maintainer>Jeppe Stockmar</maintainer>
+                  <maintainerurl>https://github.com/${GITHUB_REPOSITORY}</maintainerurl>
+              </update>
+          </updates>
+          EOF
+
+      - name: Commit feed when changed
+        shell: bash
+        run: |
+          if git diff --quiet -- updates/mod_herodice.xml; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates/mod_herodice.xml
+          git commit -m "Update Hero Dice update feed"
+          git push
