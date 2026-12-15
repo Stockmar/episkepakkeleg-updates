@@ -160,7 +160,7 @@ $results = [
                     <span class="hero-dice__operator">+</span>
 
                     <div class="hero-dice__formula-box">
-                        <span class="hero-dice__formula-label">Uheld/bonus</span>
+                        <span class="hero-dice__formula-label">Bonus</span>
                         <strong class="hero-dice__modifier-result">+0</strong>
                     </div>
 
@@ -174,7 +174,7 @@ $results = [
 
 <?php if ($showModifier) : ?>
                     <div class="hero-dice__modifier-block">
-                        <div class="hero-dice__modifier-title">Uheld/bonus</div>
+                        <div class="hero-dice__modifier-title">Bonus</div>
 
                         <div class="hero-dice__modifier-control">
                             <button
@@ -237,7 +237,7 @@ $results = [
                         <span class="hero-dice__operator">+</span>
 
                         <div class="hero-dice__formula-box">
-                            <span class="hero-dice__formula-label">Uheld/bonus</span>
+                            <span class="hero-dice__formula-label">Bonus</span>
                             <strong class="hero-dice__modifier-result">+0</strong>
                         </div>
 
