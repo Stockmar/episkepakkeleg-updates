@@ -206,6 +206,7 @@ $results = [
                 <?php endif; ?>
 
                 <button class="hero-dice__roll-button" type="button">
+                    <span class="hero-dice__roll-button-art" aria-hidden="true"></span>
                     <span class="hero-dice__roll-button-label">
                         <?php echo htmlspecialchars($buttonText, ENT_QUOTES, 'UTF-8'); ?>
                     </span>
