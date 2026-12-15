@@ -1,4 +1,5 @@
 name: Release Hero Dice
+# bootstrap trigger
 
 on:
   push:
