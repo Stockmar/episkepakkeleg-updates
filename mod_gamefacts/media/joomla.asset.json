@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "mod_gamefacts",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "assets": [
     {
       "name": "mod_gamefacts.style",
       "type": "style",
       "uri": "mod_gamefacts/style.css",
-      "version": "1.0.9"
+      "version": "1.0.10"
     }
   ]
 }

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="module" client="site" method="upgrade">
     <name>Game Facts</name>
-    <version>1.0.9</version>
-    <description>Game Facts v1.0.9 – Viser spilinformation i bokse med ikon, værdi og tekst.</description>
+    <version>1.0.10</version>
+    <description>Game Facts v1.0.10 – Viser spilinformation i bokse med ikon, værdi og tekst. Udviklet af Rollehulen ApS.</description>
     <namespace path="src">Stockmar\Module\Gamefacts</namespace>
 
     <files>
