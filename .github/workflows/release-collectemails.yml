@@ -16,8 +16,8 @@ jobs:
           python - <<'PY'
           import zipfile, re, pathlib, xml.etree.ElementTree as ET
           for element, old, new, manifest, label in [
-              ('com_collectemails','1.0.11','1.0.12','collectemails.xml','Component'),
-              ('mod_collectemails','1.1.14','1.1.15','mod_collectemails.xml','Module')]:
+              ('com_collectemails','1.0.11','1.0.13','collectemails.xml','Component'),
+              ('mod_collectemails','1.1.14','1.1.16','mod_collectemails.xml','Module')]:
               src=pathlib.Path(f'packages/{element}-v{old}.zip')
               dst=pathlib.Path(f'packages/{element}-v{new}.zip')
               with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst,'w',zipfile.ZIP_DEFLATED) as b:
@@ -26,7 +26,7 @@ jobs:
                       data=a.read(n)
                       if n==manifest:
                           s=data.decode().replace(f'<version>{old}</version>',f'<version>{new}</version>')
-                          s=re.sub(r'<description>.*?</description>',f'<description>Collect Emails {label} v{new} – Udviklet af Rollehulen ApS.</description>',s,count=1,flags=re.S)
+                          s=re.sub(r'<author>.*?</author>','<author>Rollehulen ApS</author>',s,count=1,flags=re.S)\n                          s=re.sub(r'<description>.*?</description>',f'<description>Collect Emails {label} v{new} – Udviklet af Rollehulen ApS.</description>',s,count=1,flags=re.S)
                           root=ET.fromstring(s)
                           assert root.findtext('version')==new
                           assert 'episkepakkeleg-updates' in root.findtext('updateservers/server')
@@ -47,6 +47,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add packages updates
           if ! git diff --cached --quiet; then
-            git commit -m "Publish Collect Emails v1.0.12 and v1.1.15"
+            git commit -m "Publish Collect Emails v1.0.13 and v1.1.16"
             git push
           fi
