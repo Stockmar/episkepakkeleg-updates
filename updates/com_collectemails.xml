@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<updates>
+  <update>
+    <name>Collect Emails Component</name>
+    <description>Collect Emails Component v1.0.11 – Udviklet af Rollehulen ApS.</description>
+    <element>com_collectemails</element>
+    <type>component</type>
+    <version>1.0.11</version>
+    <downloads>
+      <downloadurl type="full" format="zip">https://raw.githubusercontent.com/Stockmar/episkepakkeleg-updates/main/packages/com_collectemails-v1.0.11.zip</downloadurl>
+    </downloads>
+    <targetplatform name="joomla" version="6\.[0-9]+" />
+    <maintainer>Rollehulen ApS</maintainer>
+    <maintainerurl>https://github.com/Stockmar/episkepakkeleg-updates</maintainerurl>
+  </update>
+</updates>
