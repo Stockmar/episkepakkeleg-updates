@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="module" client="site" method="upgrade">
     <name>Hero Dice</name>
-    <version>1.0.52</version>
-    <description>Hero Dice v1.0.52 – Slå en d10, tilføj en modifikator og se resultatet i heltetabellen.</description>
+    <version>1.0.53</version>
+    <description>Hero Dice v1.0.53 – Slå en d10, tilføj en modifikator og se resultatet i heltetabellen.</description>
 
     <namespace path="src">Stockmar\Module\Herodice</namespace>
 
@@ -52,9 +52,9 @@
                     <option value="0">JHIDE</option>
                 </field>
 
-                <field name="result_image_critical_fumble" type="media" label="Billede: Kritisk Fumble" directory="images" preview="true" />
-                <field name="result_image_fumble" type="media" label="Billede: Fumble" directory="images" preview="true" />
-                <field name="result_image_boring" type="media" label="Billede: Du er kedelig" directory="images" preview="true" />
+                <field name="result_image_critical_fumble" type="media" label="Billede: Kritisk Fumle-slag" directory="images" preview="true" />
+                <field name="result_image_fumble" type="media" label="Billede: Fumle-slag" directory="images" preview="true" />
+                <field name="result_image_boring" type="media" label="Billede: Ærgerligt!" directory="images" preview="true" />
                 <field name="result_image_tavern" type="media" label="Billede: Samling på kroen" directory="images" preview="true" />
                 <field name="result_image_market" type="media" label="Billede: Besøg markedspladsen" directory="images" preview="true" />
                 <field name="result_image_good" type="media" label="Billede: Flot slag" directory="images" preview="true" />
@@ -63,23 +63,23 @@
             </fieldset>
 
             <fieldset name="results" label="Resultater">
-                <field type="note" label="&lt; 1 · Kritisk Fumble" class="alert alert-info" />
-                <field name="result_title_critical_fumble" type="text" label="Titel" default="Kritisk Fumble" filter="string" />
+                <field type="note" label="&lt; 1 · Kritisk Fumle-slag" class="alert alert-info" />
+                <field name="result_title_critical_fumble" type="text" label="Titel" default="Kritisk Fumle-slag" filter="string" />
                 <field name="result_text_critical_fumble" type="editor" label="Beskrivelse" default="Du mister &lt;strong&gt;1d4+1 loot&lt;/strong&gt;. Den første loot gives til spilleren til højre, den næste til spilleren to pladser til højre osv. Du mister desuden &lt;strong&gt;alle dine heltekort&lt;/strong&gt; og må ikke trække nye i denne runde." filter="raw" buttons="false" height="180" />
 
-                <field type="note" label="1–2 · Fumble" class="alert alert-info" />
-                <field name="result_title_fumble" type="text" label="Titel" default="Fumble" filter="string" />
+                <field type="note" label="1–2 · Fumle-slag" class="alert alert-info" />
+                <field name="result_title_fumble" type="text" label="Titel" default="Fumle-slag" filter="string" />
                 <field name="result_text_fumble" type="editor" label="Beskrivelse" default="Du mister &lt;strong&gt;1 loot&lt;/strong&gt; til spilleren til højre." filter="raw" buttons="false" height="180" />
 
-                <field type="note" label="3–4 · Du er kedelig" class="alert alert-info" />
-                <field name="result_title_boring" type="text" label="Titel" default="Du er kedelig" filter="string" />
+                <field type="note" label="3–4 · Ærgerligt!" class="alert alert-info" />
+                <field name="result_title_boring" type="text" label="Titel" default="Ærgerligt!" filter="string" />
                 <field name="result_text_boring" type="editor" label="Beskrivelse" default="Der sker ingenting." filter="raw" buttons="false" height="180" />
 
-                <field type="note" label="5–6 · Samling på kroen" class="alert alert-info" />
+                <field type="note" label="5 · Samling på kroen" class="alert alert-info" />
                 <field name="result_title_tavern" type="text" label="Titel" default="Samling på kroen" filter="string" />
                 <field name="result_text_tavern" type="editor" label="Beskrivelse" default="&lt;strong&gt;Fælles skål!&lt;/strong&gt;" filter="raw" buttons="false" height="180" />
 
-                <field type="note" label="7 · Besøg markedspladsen" class="alert alert-info" />
+                <field type="note" label="6–7 · Besøg markedspladsen" class="alert alert-info" />
                 <field name="result_title_market" type="text" label="Titel" default="Besøg markedspladsen" filter="string" />
                 <field name="result_text_market" type="editor" label="Beskrivelse" default="Byt &lt;strong&gt;1 loot&lt;/strong&gt; med en valgfri spiller. Har du ingen loot, kan du ikke foretage byttet. Træk derefter &lt;strong&gt;1 BONUS-heltekort&lt;/strong&gt;." filter="raw" buttons="false" height="180" />
 
@@ -87,11 +87,11 @@
                 <field name="result_title_good" type="text" label="Titel" default="Flot slag" filter="string" />
                 <field name="result_text_good" type="editor" label="Beskrivelse" default="Du tager &lt;strong&gt;1 loot&lt;/strong&gt; fra en valgfri spiller." filter="raw" buttons="false" height="180" />
 
-                <field type="note" label="10 · Kritisk slag" class="alert alert-info" />
+                <field type="note" label="10–11 · Kritisk slag" class="alert alert-info" />
                 <field name="result_title_critical" type="text" label="Titel" default="Kritisk slag" filter="string" />
                 <field name="result_text_critical" type="editor" label="Beskrivelse" default="Du tager &lt;strong&gt;1 loot&lt;/strong&gt; fra en valgfri spiller, aktiverer din &lt;strong&gt;helts evne&lt;/strong&gt; og trækker &lt;strong&gt;2 BONUS-heltekort&lt;/strong&gt;." filter="raw" buttons="false" height="180" />
 
-                <field type="note" label="11+ · Episk kritisk slag" class="alert alert-info" />
+                <field type="note" label="12+ · Episk kritisk slag" class="alert alert-info" />
                 <field name="result_title_epic" type="text" label="Titel" default="Episk kritisk slag" filter="string" />
                 <field name="result_text_epic" type="editor" label="Beskrivelse" default="Du tager &lt;strong&gt;2 tilfældige loot&lt;/strong&gt;, aktiverer din &lt;strong&gt;helts evne&lt;/strong&gt;, trækker &lt;strong&gt;2 BONUS-heltekort&lt;/strong&gt; og slår d10 én gang til. Derefter &lt;strong&gt;kasserer du alle dine heltekort&lt;/strong&gt; – både bonus- og negative kort." filter="raw" buttons="false" height="180" />
             </fieldset>
