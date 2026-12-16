@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>Game Facts</name>
+    <version>1.0.9</version>
+    <description>Game Facts v1.0.9 – Viser spilinformation i bokse med ikon, værdi og tekst.</description>
+    <namespace path="src">Stockmar\Module\Gamefacts</namespace>
+
+    <files>
+        <folder module="mod_gamefacts">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <media destination="mod_gamefacts" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+    </media>
+
+    <updateservers>
+        <server type="extension" priority="1" name="Game Facts Updates">https://raw.githubusercontent.com/Stockmar/episkepakkeleg-updates/main/updates/mod_gamefacts.xml</server>
+    </updateservers>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic" label="Spilinformation">
+                <field
+                    name="facts"
+                    type="subform"
+                    label="Elementer"
+                    description="De første 3 står lodret. Fra element 4 starter en ny kolonne."
+                    multiple="true"
+                    min="1"
+                    max="12"
+                    layout="joomla.form.field.subform.repeatable-grid"
+                >
+                    <form>
+                        <field name="icon" type="media" label="Ikon" directory="images" preview="true" />
+                        <field name="value" type="text" label="Værdi" hint="3–10" filter="string" />
+                        <field name="label" type="text" label="Tekst" hint="spillere" filter="string" />
+                    </form>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
