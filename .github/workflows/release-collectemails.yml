@@ -1,0 +1,52 @@
+name: Publish Collect Emails updates
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-collectemails.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and validate packages
+        run: |
+          python - <<'PY'
+          import zipfile, re, pathlib, xml.etree.ElementTree as ET
+          for element, old, new, manifest, label in [
+              ('com_collectemails','1.0.11','1.0.12','collectemails.xml','Component'),
+              ('mod_collectemails','1.1.14','1.1.15','mod_collectemails.xml','Module')]:
+              src=pathlib.Path(f'packages/{element}-v{old}.zip')
+              dst=pathlib.Path(f'packages/{element}-v{new}.zip')
+              with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst,'w',zipfile.ZIP_DEFLATED) as b:
+                  assert a.testzip() is None
+                  for n in a.namelist():
+                      data=a.read(n)
+                      if n==manifest:
+                          s=data.decode().replace(f'<version>{old}</version>',f'<version>{new}</version>')
+                          s=re.sub(r'<description>.*?</description>',f'<description>Collect Emails {label} v{new} – Udviklet af Rollehulen ApS.</description>',s,count=1,flags=re.S)
+                          root=ET.fromstring(s)
+                          assert root.findtext('version')==new
+                          assert 'episkepakkeleg-updates' in root.findtext('updateservers/server')
+                          data=s.encode()
+                      elif n=='media/joomla.asset.json':
+                          data=data.replace(old.encode(),new.encode())
+                      b.writestr(n,data)
+              with zipfile.ZipFile(dst) as z:
+                  assert z.testzip() is None
+              feed=pathlib.Path(f'updates/{element}.xml')
+              s=feed.read_text().replace(old,new)
+              ET.fromstring(s)
+              feed.write_text(s)
+          PY
+      - name: Publish packages and feeds
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages updates
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Collect Emails v1.0.12 and v1.1.15"
+            git push
+          fi
